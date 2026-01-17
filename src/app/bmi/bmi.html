@@ -1,0 +1,54 @@
+<div class="page">
+  <div class="card">
+    <header class="header">
+      <div>
+        <h1>BMI Calculator</h1>
+        <p class="subtitle">Enter your weight and height to calculate your body mass index.</p>
+      </div>
+    </header>
+
+    <form class="form" (ngSubmit)="$event.preventDefault()">
+      <div class="field">
+        <label for="weight">Weight (kg)</label>
+        <div class="inputWrap">
+          <input id="weight" type="number" min="1"
+                 placeholder="e.g. 75" [(ngModel)]="weightKg" name="weight" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="height">Height (cm)</label>
+        <div class="inputWrap">
+          <input id="height" type="number" min="1"
+                 placeholder="e.g. 175" [(ngModel)]="heightCm" name="height" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn ghost" (click)="clear()">Clear</button>
+      </div>
+    </form>
+
+    <section class="result">
+        @if (bmi !== null) {
+        <div class="resultRow">
+          <div class="metric">
+            <h2>Result: BMI = {{ bmi }}</h2>
+          </div>
+
+          <div class="metric">
+            <span class="label">Category </span>
+            <span class="pill" [class]="categoryClass">{{ category }}</span>
+          </div>
+        </div>
+
+        <p class="hint">
+        Formula: 
+          BMI = weight (kg) / height (m)²
+        </p>
+      } @else {
+        <p class="empty">Please enter weight and height to see your body mass index.</p>
+      }
+    </section>
+  </div>
+</div>

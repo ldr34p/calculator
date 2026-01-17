@@ -1,10 +1,10 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { BmiComponent } from './bmi/bmi';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
+  imports: [BmiComponent],
+  template: '<app-bmi></app-bmi>',
   styleUrl: './app.css'
 })
 export class App {
